@@ -1,0 +1,79 @@
+# Channel Performance Benchmarks
+# Used by analytics-reviewer to evaluate video performance relative to channel norms
+# Updated: 2026-01-15 | Based on trailing 90-day average
+
+channel_benchmarks:
+  ctr_pct:
+    poor: 2.0
+    below_average: 3.5
+    average: 5.2
+    above_average: 7.0
+    excellent: 10.0
+    description: "Click-through rate from impressions to views"
+
+  avg_view_duration_pct:
+    poor: 25.0
+    below_average: 35.0
+    average: 45.0
+    above_average: 55.0
+    excellent: 65.0
+    description: "Average view duration as % of total video length"
+
+  hook_retention_30s_pct:
+    poor: 50.0
+    below_average: 60.0
+    average: 70.0
+    above_average: 80.0
+    excellent: 90.0
+    description: "% of viewers still watching at 30-second mark"
+
+  views_first_48h:
+    poor: 500
+    below_average: 1500
+    average: 3500
+    above_average: 7500
+    excellent: 15000
+    description: "Total views in first 48 hours after publish"
+
+  subscriber_conversion_rate:
+    poor: 0.2
+    below_average: 0.5
+    average: 1.0
+    above_average: 2.0
+    excellent: 3.5
+    description: "New subscribers per 1000 views"
+
+  like_rate_pct:
+    poor: 1.0
+    below_average: 2.5
+    average: 4.0
+    above_average: 6.0
+    excellent: 8.0
+    description: "Likes as % of views"
+
+  comment_rate_per_1000_views:
+    poor: 1.0
+    below_average: 3.0
+    average: 6.0
+    above_average: 12.0
+    excellent: 20.0
+    description: "Comments per 1000 views"
+
+traffic_source_benchmarks:
+  youtube_search_pct:
+    target: 35.0
+    description: "% of traffic from YouTube search — higher means SEO is working"
+  suggested_videos_pct:
+    target: 40.0
+    description: "% from suggested videos — higher means algorithm is distributing"
+  browse_features_pct:
+    target: 15.0
+    description: "% from homepage/subscriptions — higher means subscribers are watching"
+  external_pct:
+    target: 10.0
+    description: "% from external sources — social, newsletters, websites"
+
+alert_thresholds:
+  flag_if_below_benchmark_by_pct: 20
+  flag_if_above_benchmark_by_pct: 50
+  description: "Flag metrics that deviate more than this percentage from average benchmark"

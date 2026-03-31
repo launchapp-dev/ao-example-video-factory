@@ -1,0 +1,56 @@
+# Competitor Channel Monitoring List
+# Channels to track for trend identification and content gap analysis
+
+competitors:
+  - channel: "Fireship"
+    url: "https://youtube.com/@Fireship"
+    subscriber_count_approx: "3M+"
+    strengths: "Extremely fast-paced, dense information, great editing, meme culture"
+    weaknesses: "Very short format — doesn't go deep on any tool. Surface-level."
+    content_gap: "We should go deeper on topics they intro — full tutorials on the same tools"
+    upload_frequency: "2-3x per week"
+    formats_they_use: ["100 seconds", "course intros", "news recap"]
+
+  - channel: "Theo - t3.gg"
+    url: "https://youtube.com/@t3dotgg"
+    subscriber_count_approx: "500K+"
+    strengths: "Strong opinions, developer community respect, hot takes"
+    weaknesses: "Very React/TypeScript specific. Long rambling style."
+    content_gap: "More structured tutorials with clear takeaways for broader tech stack"
+    upload_frequency: "3-5x per week"
+    formats_they_use: ["opinion essays", "live coding", "reaction videos"]
+
+  - channel: "Matt Wolfe"
+    url: "https://youtube.com/@mreflow"
+    subscriber_count_approx: "800K+"
+    strengths: "AI news coverage, broad audience, consistent posting"
+    weaknesses: "Surface level — mostly shows what tools can do, not HOW to use them"
+    content_gap: "Deep workflow integrations and practical use cases instead of demos"
+    upload_frequency: "Daily"
+    formats_they_use: ["AI news weekly", "tool demos", "tutorials"]
+
+  - channel: "Lenny's Podcast (YouTube)"
+    url: "https://youtube.com/@LennysPodcast"
+    subscriber_count_approx: "500K+"
+    strengths: "Deep interviews, product/growth focus, high-trust audience"
+    weaknesses: "Long format only, not tool-focused"
+    content_gap: "Shorter, actionable tool-specific content for their audience"
+    upload_frequency: "Weekly"
+    formats_they_use: ["long-form interviews"]
+
+  - channel: "NetworkChuck"
+    url: "https://youtube.com/@NetworkChuck"
+    subscriber_count_approx: "3M+"
+    strengths: "Energy, storytelling, good production, certifications audience"
+    weaknesses: "Mostly networking/Linux — doesn't cover modern AI/SaaS tools"
+    content_gap: "Modern developer productivity tools for their existing audience"
+    upload_frequency: "Weekly"
+    formats_they_use: ["tutorial", "course series", "challenge videos"]
+
+monitoring_strategy:
+  check_frequency: "weekly"
+  track_metrics:
+    - "new video topics (last 2 weeks)"
+    - "their top-performing videos by views in last 30 days"
+    - "comment themes on their recent videos"
+    - "topics they haven't covered in 6+ months"

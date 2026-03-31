@@ -1,0 +1,56 @@
+# Thumbnail Style Guidelines
+# Used by the thumbnail-designer agent to maintain channel visual consistency
+
+brand_colors:
+  primary: "#1A1A2E"        # Deep navy — backgrounds, dark panels
+  secondary: "#E94560"      # Electric red — accents, highlights, text borders
+  accent: "#0F3460"         # Midnight blue — secondary backgrounds
+  text_primary: "#FFFFFF"   # White — main text
+  text_highlight: "#FFD700" # Gold — key words, emphasis
+  success: "#00D4AA"        # Teal — positive indicators, checkmarks
+
+typography:
+  headline_font: "Montserrat ExtraBold or similar geometric sans-serif"
+  headline_style: "All caps or Title Case. Heavy weight. High letter spacing."
+  max_words: 4
+  text_border: "2-3px dark outline on all text for readability"
+  font_size_guideline: "Text should be readable when thumbnail is 120x67px"
+
+composition_rules:
+  - "Rule of thirds: main subject in left or right third, not centered"
+  - "Leave breathing room — don't crowd the frame"
+  - "High contrast between background and foreground elements"
+  - "Eye contact with camera on face thumbnails (increases CTR)"
+  - "Emotion over aesthetics — an ugly passionate face beats a calm pretty one"
+  - "Point or look toward the text/key element (leading lines)"
+
+platform_requirements:
+  dimensions: "1280x720 (16:9)"
+  max_file_size: "2MB"
+  format: "JPG or PNG"
+  safe_zone: "Keep key elements within 90% of frame (YouTube may crop edges)"
+
+what_works_for_this_channel:
+  - "Dark backgrounds with bright accent elements — stands out in feed"
+  - "Tech screenshots or UI elements as visual context"
+  - "Numbers in thumbnails (e.g., '5 Tools', '10x Faster')"
+  - "Before/after split compositions"
+  - "Reaction face + tool screenshot split screen"
+  - "Bold single claim in large text over dark background"
+
+what_to_avoid:
+  - "Cluttered thumbnails with too many elements"
+  - "Light/pastel backgrounds — disappear in feed"
+  - "Small text that requires zooming"
+  - "Clickbait that doesn't match the video content"
+  - "No text at all — context matters for this niche"
+  - "Stock photos that look generic"
+
+ab_testing_strategy:
+  approach: "Always create 3 concepts for A/B testing"
+  test_variables:
+    - "Text overlay vs no text (for brand recognition phase)"
+    - "Face vs no face"
+    - "Curiosity gap vs explicit value statement"
+    - "Dark vs bright background"
+  recommendation: "Lead with highest-confidence concept, hold alternatives ready for A/B swap at 48 hours if CTR is below benchmark"

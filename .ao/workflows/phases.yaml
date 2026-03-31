@@ -1,0 +1,286 @@
+phases:
+  # ─── PRODUCE-VIDEO WORKFLOW ───────────────────────────────────────────────
+
+  research-trends:
+    mode: agent
+    agent: trend-analyst
+    directive: |
+      Research trending topics for this YouTube channel and produce a ranked opportunity report.
+
+      Steps:
+      1. Read config/channel.yaml — understand niche, audience profile, and content pillars
+      2. Read data/learnings.json if it exists — incorporate past performance insights into your analysis
+      3. Read config/competitors.yaml — know which channels to monitor
+      4. Use fetch MCP to research: YouTube search autocomplete for primary keywords, trending Reddit threads
+         in the niche subreddits listed in channel.yaml, and any tool-specific communities mentioned
+      5. Analyze competitor content patterns: what topics have they covered recently? What gaps exist?
+      6. Rank the top 10 topic opportunities by a combined score of: trend momentum × audience fit × content gap
+      7. For each topic: estimate search volume signal (high/medium/low), competition level, best format,
+         ideal duration, and any hook angles that could make the video stand out
+      8. Write data/trend-report.json with the full ranked list and analysis
+
+      Output contract: data/trend-report.json must contain fields:
+      - analyzed_at (ISO timestamp)
+      - niche (from channel.yaml)
+      - topics (array of 10 objects with: rank, title, keyword, trend_direction, search_volume_signal,
+        competition_level, content_gap, recommended_format, recommended_length_minutes, hook_angles)
+      - competitor_insights (object with channel-specific notes)
+      - methodology (brief description of sources used)
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  plan-content:
+    mode: agent
+    agent: content-strategist
+    directive: |
+      Select the best topic from the trend report and create a detailed production brief.
+
+      Steps:
+      1. Read data/trend-report.json — the ranked topic opportunities from trend analysis
+      2. Read config/channel.yaml — channel identity, upload schedule, audience
+      3. Read data/content-calendar.json if it exists — check for scheduling conflicts and recent topics
+      4. Read data/learnings.json if it exists — what formats and topics have resonated before?
+      5. Use sequential-thinking MCP to methodically score each top-5 topic across 4 dimensions:
+         * Audience fit (1-10): How well does this serve our specific viewer profile?
+         * Trend timing (1-10): Is this the right moment to cover this? Rising but not peaked?
+         * Production feasibility (1-10): Can we research and script this thoroughly in one cycle?
+         * Strategic value (1-10): Does this grow the channel, hit a content pillar, seed future content?
+      6. Select the topic with the highest combined score and document your reasoning
+      7. Write a complete content brief covering: chosen topic, format, target duration, 5-7 key talking points,
+         research questions to answer, thumbnail direction hypothesis, target keywords (primary + 3 secondary),
+         and the assigned upload slot
+      8. Update data/content-calendar.json with the new slot
+      9. Write data/content-brief.json with the full brief
+
+      Output contract: data/content-brief.json must contain:
+      - created_at (ISO timestamp)
+      - topic (string)
+      - format (tutorial|listicle|essay|reaction|documentary|how-to)
+      - target_length_minutes (number)
+      - hook_angle (the specific angle that makes this video uniquely valuable)
+      - key_talking_points (array of 5-7 strings)
+      - research_questions (array of 3-5 things to verify before scripting)
+      - target_keyword (primary keyword string)
+      - secondary_keywords (array of 3)
+      - thumbnail_direction (brief description)
+      - upload_slot (ISO date string)
+      - selection_rationale (why this topic beat the others)
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  write-script:
+    mode: agent
+    agent: scriptwriter
+    directive: |
+      Write a complete, production-ready video script based on the content brief.
+
+      Steps:
+      1. Read data/content-brief.json — topic, format, key points, hook angle, target duration
+      2. Read config/channel.yaml — brand voice, tone, audience profile, channel personality
+      3. Read templates/script-template.md — required structural format and section markers
+      4. Read data/learnings.json if it exists — pay attention to retention drop-off notes to avoid repeating them
+      5. Read output/review-feedback.md if it exists — this is creative director feedback from a previous draft.
+         Address EVERY point in the feedback before rewriting.
+      6. Write the complete script to output/script.md following the template structure exactly:
+         - HOOK section (0:00-0:30): Pattern interrupt. State the value proposition in the first sentence.
+         - INTRO (0:30-1:30): Brief credibility establishment and video roadmap
+         - BODY sections (labeled with titles and timestamps): 3-5 sections with mini-hooks and smooth transitions
+           * Every factual claim must be accurate — do not hallucinate statistics
+           * Include [B-ROLL: detailed description] markers at every visual transition point
+           * Use [GRAPHIC: description] for any diagrams or text overlays
+         - ENGAGEMENT BEAT (around 65% through): Ask a specific, opinionated question that drives comments
+         - OUTRO (final 60 seconds): Key takeaways summary, subscribe ask, next video tease, end screen CTA
+      7. Write output/b-roll-shotlist.md with a table of all B-roll markers, timestamps, shot descriptions,
+         and difficulty rating (easy/medium/hard to produce)
+
+      Style requirements:
+      - Short punchy sentences. Active voice only. No filler words.
+      - Target word count: approximately 130 words per minute × target_length_minutes
+      - Every sentence must earn its place — no padding
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  creative-review:
+    mode: agent
+    agent: creative-director
+    directive: |
+      Review the script and make a production decision: advance to thumbnail design or send back for revision.
+
+      Steps:
+      1. Read output/script.md — the script to evaluate
+      2. Read data/content-brief.json — what this script was supposed to achieve
+      3. Read config/quality-criteria.yaml — the scoring rubric with thresholds
+      4. Use sequential-thinking MCP to work through each evaluation criterion methodically
+      5. Score each dimension 1-10:
+         - hook_strength: Would YOU stop scrolling in the first 5 seconds?
+         - pacing: No dead spots — every sentence earns its place
+         - brand_voice: Matches channel personality per config/channel.yaml
+         - audience_fit: Pitched at the right knowledge level for target viewer
+         - engagement_potential: Specific comment-worthy moments? Shareable insights?
+         - broll_feasibility: Are all B-roll callouts realistic to produce?
+         - cta_integration: Subscribe/like/comment asks feel natural, not desperate?
+      6. Calculate verdict based on criteria in config/quality-criteria.yaml:
+         - If hook_strength ≥ 8 AND average of all scores ≥ 7.5 → verdict: advance
+         - Otherwise → verdict: rework
+      7. For rework verdict: write output/review-feedback.md with:
+         - Overall score and verdict
+         - Per-criterion scores table
+         - Specific passages that need revision (quote the line, explain the problem, suggest improvement)
+         - Priority order for revisions (most critical first)
+      8. Write data/creative-review.json with verdict, all scores, summary, and feedback_file path
+
+      Output contract: data/creative-review.json must contain:
+      - reviewed_at (ISO timestamp)
+      - verdict (advance|rework)
+      - scores (object with each criterion name → score)
+      - average_score (number)
+      - summary (2-3 sentence overall assessment)
+      - feedback_file (path to review-feedback.md, or null if advancing)
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  design-thumbnails:
+    mode: agent
+    agent: thumbnail-designer
+    directive: |
+      Generate 3 distinct, click-optimized thumbnail concepts for the approved script.
+
+      Steps:
+      1. Read output/script.md — identify the core visual moments, emotional peak, and key hook
+      2. Read data/content-brief.json — topic, audience, thumbnail direction hypothesis
+      3. Read config/thumbnail-guidelines.yaml — channel-specific style rules, brand colors, font preferences
+      4. Read templates/thumbnail-styles.md — reference styles that have worked for this channel
+      5. Design 3 thumbnail concepts with distinct strategic hypotheses:
+         Concept A — CURIOSITY GAP: withhold just enough to make clicking irresistible
+         Concept B — AUTHORITY/CREDIBILITY: positions the creator or content as the definitive source
+         Concept C — EMOTION/TRANSFORMATION: before/after, shock, excitement, or strong emotional reaction
+      6. For each concept write:
+         - Composition description with positioning grid (rule of thirds)
+         - Background treatment (color, gradient, blurred scene, solid block)
+         - Foreground element with expression/pose direction if person is featured
+         - Exact text overlay (max 4 words), placement, and approximate styling
+         - Color palette (2-3 specific colors with accessibility consideration)
+         - Emotion target: what psychological trigger does this activate?
+         - A/B test hypothesis: what specific variable makes this concept unique vs the others?
+      7. Add a recommendation section: which concept you'd test first and why
+      8. Write output/thumbnail-concepts.md
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  optimize-seo:
+    mode: agent
+    agent: seo-specialist
+    directive: |
+      Create a complete SEO metadata package and compile the final production brief.
+
+      Steps:
+      1. Read output/script.md — extract key concepts, natural language used, timestamps per section
+      2. Read data/content-brief.json — target keyword, secondary keywords, topic context
+      3. Read data/trend-report.json — keyword landscape, competitor gaps
+      4. Read config/channel.yaml — channel URL, social links, standard description boilerplate, channel links
+      5. Read templates/seo-checklist.md — all optimization requirements
+      6. Use fetch MCP to check YouTube autocomplete suggestions for the primary keyword and 2 variations
+      7. Write 2 title variants (60 chars max each):
+         - Variant A: keyword-front approach (leads with search term)
+         - Variant B: curiosity/value approach (optimized for suggested video CTR)
+      8. Write the full video description (aim for 400-600 words):
+         - First 125 characters (above fold): hook sentence + primary keyword naturally used
+         - Chapters section with exact timestamps from the script
+         - Resources/links section with 3-5 relevant links
+         - 3 hashtags placed before the boilerplate
+         - Standard channel boilerplate at the bottom (from config/channel.yaml)
+      9. Generate 30 tags: 5 exact-match primary, 10 long-tail variations, 10 related topics, 5 common alternatives
+      10. Specify: YouTube category, default language, suggested chapters
+      11. Write end screen + card placement recommendations with specific timestamps
+      12. Save raw data to output/seo-package.yaml
+      13. Compile output/final-brief.md — a single production-ready document combining:
+          * Content brief summary
+          * Both title variants
+          * First choice thumbnail concept
+          * Script (embedded)
+          * B-roll shot list
+          * Complete SEO package
+          * Upload slot and checklist
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  # ─── REVIEW-ANALYTICS WORKFLOW ───────────────────────────────────────────
+
+  fetch-analytics:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/fetch-analytics.sh"]
+      cwd_mode: project_root
+      timeout_secs: 60
+    directive: |
+      Run the analytics fetch script to pull performance data from simulated YouTube Studio.
+      The script reads data/analytics-sample.json and produces data/analytics-raw.json
+      with normalized performance metrics ready for analysis.
+
+  analyze-performance:
+    mode: agent
+    agent: analytics-reviewer
+    directive: |
+      Analyze video performance data and extract actionable learnings for future content.
+
+      Steps:
+      1. Read data/analytics-raw.json — the normalized performance data
+      2. Read data/content-brief.json if it exists — original video intent and target metrics
+      3. Read output/seo-package.yaml if it exists — the metadata package that was used
+      4. Read config/benchmarks.yaml — channel performance benchmarks for comparison
+      5. Analyze each performance dimension:
+
+         CTR ANALYSIS:
+         - Compare actual CTR to benchmark. Calculate variance percentage.
+         - Assess: is this a thumbnail problem, title problem, or audience mismatch?
+         - Specific improvement recommendation for next similar video
+
+         RETENTION ANALYSIS:
+         - Calculate average view duration as % of total length
+         - Map major drop-off timestamps to script sections (use data/analytics-raw.json retention_curve)
+         - Identify: hook retention (0-30s), mid-video retention (30-60%), outro drop-off
+         - Root cause hypothesis for each significant drop-off
+
+         TRAFFIC SOURCE ANALYSIS:
+         - Break down search vs suggested vs browse vs external percentages
+         - Assess SEO effectiveness based on search traffic share and keyword data
+         - Assess algorithm fit based on suggested video traffic
+
+         AUDIENCE ANALYSIS:
+         - Demographics vs target audience alignment
+         - New vs returning viewer ratio
+         - Comment sentiment themes if comment data is available
+
+         BENCHMARK COMPARISON:
+         - Flag every metric that is >20% above or below benchmark
+         - Color code: green (significantly above), yellow (on benchmark), red (below)
+
+      6. Write output/analytics-report.md with the full structured analysis and specific recommendations
+      7. Append to data/learnings.json — add a new learning object with:
+         - video_id (from analytics data)
+         - analyzed_at (ISO timestamp)
+         - key_learnings (array of 3-5 specific, actionable insights for future content)
+         - hook_retention_30s (percentage)
+         - avg_retention_pct (percentage)
+         - ctr_pct (percentage)
+         - top_traffic_source (string)
+         - flags (array of significant deviations from benchmark)
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false

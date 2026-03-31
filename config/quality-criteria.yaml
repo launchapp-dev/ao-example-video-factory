@@ -1,0 +1,105 @@
+# Script Quality Criteria
+# Used by the creative-director agent to evaluate scripts before approving for production
+
+criteria:
+  hook_strength:
+    weight: 2.0
+    description: "Does the hook make you NEED to watch the rest? Pattern interrupt + clear value in 5 seconds."
+    advance_threshold: 8
+    questions_to_ask:
+      - "What's the specific promise made in the first sentence?"
+      - "Would you stop scrolling if this were in your feed?"
+      - "Is the value proposition concrete or vague?"
+    common_failures:
+      - "Starting with 'In this video, I'm going to show you...' (boring)"
+      - "Vague promise ('This will change everything')"
+      - "Missing the WHY this matters TODAY"
+
+  pacing:
+    weight: 1.5
+    description: "No dead spots. Every sentence earns its place. Fast enough for YouTube attention spans."
+    advance_threshold: 7
+    questions_to_ask:
+      - "Is there any section where you could skip 30 seconds and miss nothing?"
+      - "Are transitions between sections smooth and motivated?"
+      - "Does the complexity escalate naturally?"
+    common_failures:
+      - "Long preambles before getting to the point"
+      - "Repeated restating of points already made"
+      - "Sections that overstay their welcome"
+
+  brand_voice:
+    weight: 1.0
+    description: "Matches channel personality — direct, practical, slightly irreverent. Smart but not elitist."
+    advance_threshold: 7
+    questions_to_ask:
+      - "Does this sound like our channel, or could it be anyone?"
+      - "Are there any phrases that feel out of character?"
+      - "Is the knowledge level pitched correctly for our audience?"
+    common_failures:
+      - "Too formal / corporate tone"
+      - "Excessive caveats that water down the message"
+      - "Hype language that doesn't match our style"
+
+  audience_fit:
+    weight: 1.0
+    description: "Pitched at exactly the right level for intermediate tech professionals aged 25-40."
+    advance_threshold: 7
+    questions_to_ask:
+      - "Would a senior developer find this too basic?"
+      - "Would a non-technical person be completely lost?"
+      - "Does it respect the viewer's intelligence while still explaining clearly?"
+    common_failures:
+      - "Explaining things the audience already knows"
+      - "Skipping explanations the audience actually needs"
+      - "Assuming too much or too little context"
+
+  engagement_potential:
+    weight: 1.5
+    description: "Are there specific comment-worthy moments? Shareable insights? Controversial-but-true takes?"
+    advance_threshold: 7
+    questions_to_ask:
+      - "What would people comment about?"
+      - "Is there a take in this video that people would share to say 'THIS'?"
+      - "Is there a specific question that will generate replies?"
+    common_failures:
+      - "All information, no opinion"
+      - "Engagement beat is vague ('What do you think? Let me know below')"
+      - "Nothing surprising or counterintuitive in the entire video"
+
+  broll_feasibility:
+    weight: 0.5
+    description: "All B-roll callouts are realistic to produce without a production crew."
+    advance_threshold: 6
+    questions_to_ask:
+      - "Can a solo creator actually capture every B-roll callout?"
+      - "Are there any shots that require locations/people we don't have access to?"
+      - "Are there B-roll callouts for every visual transition?"
+    common_failures:
+      - "B-roll requiring multiple people or locations"
+      - "Missing B-roll callouts for long talking-head sections"
+      - "Impossible or illegal to film shots"
+
+  cta_integration:
+    weight: 0.5
+    description: "Subscribe/like/comment asks feel natural and motivated, not desperate."
+    advance_threshold: 6
+    questions_to_ask:
+      - "Does each CTA have a reason attached ('subscribe so you don't miss...')"
+      - "Are CTAs placed at high-value moments (after delivering something useful)?"
+      - "Is the subscribe ask motivating or generic?"
+    common_failures:
+      - "CTAs that interrupt the content flow"
+      - "Generic 'like and subscribe' with no context"
+      - "More than 3 CTA asks in a single video"
+
+# Verdict calculation
+verdict_rules:
+  advance:
+    hook_strength_minimum: 8
+    weighted_average_minimum: 7.5
+    description: "Hook ≥ 8 AND weighted average of all criteria ≥ 7.5"
+  rework:
+    description: "Any other result — always include specific, actionable feedback"
+
+max_rework_attempts: 3

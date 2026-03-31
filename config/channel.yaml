@@ -1,0 +1,73 @@
+# Channel Configuration
+# Edit this file to configure the factory for your specific YouTube channel
+
+channel:
+  name: "TechSimplified"
+  url: "https://youtube.com/@techsimplified"
+  niche: "Practical software tools and productivity for developers and tech professionals"
+  description: |
+    We make complex tools simple. Our videos help developers, freelancers, and tech-savvy
+    professionals get more done with less friction. We cover AI tools, developer workflows,
+    SaaS product reviews, and productivity systems.
+
+audience:
+  primary_demographic: "25-40 year old developers and tech professionals"
+  knowledge_level: "Intermediate — they know the basics but want to go deeper"
+  pain_points:
+    - "Overwhelmed by too many tools — don't know which ones actually work"
+    - "Want to use AI in their workflow but don't know where to start"
+    - "Spend too much time on repetitive tasks that could be automated"
+    - "Want to stay current with fast-moving tech without spending hours on research"
+  motivations:
+    - "Look smart and current to colleagues and employers"
+    - "Actually ship more / earn more with less effort"
+    - "Find the 20% of tools that deliver 80% of the value"
+
+content_pillars:
+  - "AI Tools & Workflows"
+  - "Developer Productivity"
+  - "SaaS Tool Deep Dives"
+  - "Automation & Systems"
+  - "Career & Income for Tech Professionals"
+
+brand_voice:
+  tone: "Direct, practical, slightly irreverent. Smart but not elitist."
+  style: "Show don't tell. Get to the point fast. Respect viewers' time."
+  avoid:
+    - "Hype and vague superlatives ('This is AMAZING')"
+    - "Padding and filler ('So, uh, today we're gonna...')"
+    - "Excessive caveats that water down recommendations"
+  personality_reference: "Like a brilliant colleague who actually uses the tools themselves"
+
+upload_schedule:
+  frequency: "2 videos per week"
+  primary_slots: ["Tuesday 10:00 AM EST", "Friday 10:00 AM EST"]
+  timezone: "America/New_York"
+
+channel_links:
+  website: "https://techsimplified.dev"
+  twitter: "https://twitter.com/techsimplified"
+  newsletter: "https://techsimplified.dev/newsletter"
+  discord: "https://discord.gg/techsimplified"
+
+description_boilerplate: |
+  ─────────────────────────────────────
+  🔔 Subscribe for weekly tool reviews & productivity systems:
+  https://youtube.com/@techsimplified?sub_confirmation=1
+
+  📬 Join 12,000+ subscribers in the free newsletter:
+  https://techsimplified.dev/newsletter
+
+  💬 Join the Discord community:
+  https://discord.gg/techsimplified
+
+  🐦 Follow on Twitter: @techsimplified
+  ─────────────────────────────────────
+
+niche_subreddits:
+  - "r/artificial"
+  - "r/ChatGPT"
+  - "r/webdev"
+  - "r/productivity"
+  - "r/SideProject"
+  - "r/devops"

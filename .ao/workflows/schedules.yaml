@@ -1,0 +1,10 @@
+schedules:
+  - id: weekly-content-production
+    cron: "0 9 * * 1"
+    workflow_ref: produce-video
+    enabled: true
+
+  - id: daily-analytics-review
+    cron: "0 18 * * *"
+    workflow_ref: review-analytics
+    enabled: true

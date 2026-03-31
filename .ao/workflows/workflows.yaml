@@ -1,0 +1,24 @@
+default_workflow_ref: produce-video
+
+workflows:
+  - id: produce-video
+    name: "YouTube Video Production Pipeline"
+    description: "End-to-end video content factory — trend research through production-ready brief"
+    phases:
+      - research-trends
+      - plan-content
+      - write-script
+      - creative-review:
+          on_verdict:
+            rework:
+              target: write-script
+          max_rework_attempts: 3
+      - design-thumbnails
+      - optimize-seo
+
+  - id: review-analytics
+    name: "Post-Publish Analytics Review"
+    description: "Analyzes video performance and feeds learnings back into the content cycle"
+    phases:
+      - fetch-analytics
+      - analyze-performance
